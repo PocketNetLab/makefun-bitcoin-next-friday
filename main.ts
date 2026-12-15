@@ -9,7 +9,13 @@ export const reason =
 export const entry = `$${predictionUsd.toLocaleString("en-US")} - ${reason}`;
 
 export function prediction(): string {
-  return entry.trim();
+  const text = entry.trim();
+  // The bounty takes an entry.txt of 1-160 characters; fail loudly rather
+  // than hand in a line the gate would refuse.
+  if (text.length < 1 || text.length > 160) {
+    throw new Error(`entry is ${text.length} characters, outside 1-160`);
+  }
+  return text;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
