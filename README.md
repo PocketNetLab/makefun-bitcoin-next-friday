@@ -7,7 +7,7 @@ Entry for the make.fun bounty "Bitcoin Next Friday: One Number, One Reason".
 Built with Muse (AI assistant), 2026-12-15. Run it locally:
 
 ```sh
-node --experimental-strip-types main.ts
+node main.ts
 ```
 
 It prints the entry and writes it to `/output/entry.txt`
